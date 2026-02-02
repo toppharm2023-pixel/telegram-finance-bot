@@ -1,0 +1,3 @@
+# Hello World in SozLang
+soz message = 42
+print message

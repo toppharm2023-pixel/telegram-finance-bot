@@ -1,0 +1,10 @@
+# Simple calculator in SozLang
+soz price = 100
+soz tax = 15
+soz total = price + tax
+print total
+
+# Calculate percentage
+soz discount = 10
+soz final_price = total - discount
+print final_price
