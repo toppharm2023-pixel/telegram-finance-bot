@@ -100,18 +100,20 @@ class SozLangInterpreter:
             return self.variables[expr]
         
         # Try to evaluate as arithmetic expression
-        try:
-            # Replace variables with their values
-            eval_expr = expr
-            for var_name, value in self.variables.items():
-                eval_expr = re.sub(r'\b' + var_name + r'\b', str(value), eval_expr)
-            
-            # Safely evaluate simple arithmetic
-            # Only allow numbers and basic operators
-            if re.match(r'^[\d\s\+\-\*\/\(\)\.]+$', eval_expr):
-                return eval(eval_expr)
-        except:
-            pass
+        # Replace variables with their values
+        eval_expr = expr
+        for var_name, value in self.variables.items():
+            eval_expr = re.sub(r'\b' + var_name + r'\b', str(value), eval_expr)
+        
+        # Safely evaluate simple arithmetic
+        # Only allow numbers and basic operators
+        if re.match(r'^[\d\s\+\-\*\/\(\)\.]+$', eval_expr):
+            try:
+                # Use eval but with a restricted namespace for safety
+                result = eval(eval_expr, {"__builtins__": {}}, {})
+                return result
+            except (ValueError, SyntaxError, ZeroDivisionError) as e:
+                raise SozLangError(f"Invalid arithmetic expression: {eval_expr} ({str(e)})")
         
         raise SozLangError(f"Cannot evaluate expression: {expr}")
 
