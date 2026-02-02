@@ -1,0 +1,22 @@
+# Finance calculations in SozLang
+
+# Calculate monthly budget
+soz income = 5000
+soz rent = 1200
+soz utilities = 300
+soz food = 600
+soz transport = 200
+
+# Calculate total expenses
+soz expenses = rent + utilities + food + transport
+
+# Calculate savings
+soz savings = income - expenses
+
+# Print results
+print expenses
+print savings
+
+# Calculate savings rate
+soz savings_rate = (savings / income) * 100
+print savings_rate
